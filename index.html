@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Multiplier</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      width: 360px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      color: #1a202c;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    input[type="number"] {
+      flex: 1;
+      padding: 12px 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="number"]:focus {
+      border-color: #6366f1;
+    }
+
+    .operator {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #6366f1;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #6366f1;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 4px;
+    }
+
+    button:hover {
+      background: #4f46e5;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-row button {
+      flex: 1;
+    }
+
+    .btn-reset {
+      background: #e2e8f0 !important;
+      color: #4a5568 !important;
+    }
+
+    .btn-reset:hover {
+      background: #cbd5e0 !important;
+    }
+
+    .result {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 1rem;
+      color: #4a5568;
+      min-height: 32px;
+    }
+
+    .result .value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #6366f1;
+    }
+
+    .error {
+      color: #e53e3e;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Number Multiplier</h1>
+    <div class="input-group">
+      <input type="number" id="num1" placeholder="First number" />
+      <span class="operator">×</span>
+      <input type="number" id="num2" placeholder="Second number" />
+    </div>
+    <div class="btn-row">
+      <button onclick="multiply()">Calculate</button>
+      <button class="btn-reset" onclick="reset()">Reset</button>
+    </div>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function multiply() {
+      const a = document.getElementById('num1').value;
+      const b = document.getElementById('num2').value;
+      const result = document.getElementById('result');
+
+      if (a === '' || b === '') {
+        result.innerHTML = '<span class="error">Please enter both numbers.</span>';
+        return;
+      }
+
+      const product = parseFloat(a) * parseFloat(b);
+      result.innerHTML = `${a} × ${b} = <span class="value">${product}</span>`;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') multiply();
+    });
+  </script>
+</body>
+</html>
